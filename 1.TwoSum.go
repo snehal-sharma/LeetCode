@@ -1,6 +1,10 @@
 //https://leetcode.com/problems/two-sum/
 
-func twoSum(nums []int, target int) []int {
+package main
+
+import "fmt"
+
+func TwoSum(nums []int, target int) []int {
 	hashMap := make(map[int]int, len(nums))
 	var indices []int
 	for i := 0; i < len(nums); i++ {
@@ -13,5 +17,12 @@ func twoSum(nums []int, target int) []int {
 		}
 		hashMap[nums[i]] = i
 	}
-    return indices
+	return indices
+}
+
+func main() {
+	arrayN := []int{2, 7, 11, 15}
+	target := 9
+	indices := TwoSum(arrayN[:], target)
+	fmt.Printf("Index of two values whose sum is %d is : %v", target, indices)
 }
